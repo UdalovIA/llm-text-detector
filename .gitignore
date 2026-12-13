@@ -4,6 +4,7 @@ __pycache__/
 *.part
 data/public.jsonl
 data/public.parquet
+data/crawl.parquet
 raw/*
 !raw/*_answers.jsonl
 results/public_predictions.csv

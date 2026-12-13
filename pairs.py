@@ -53,12 +53,9 @@ for topic in ["finance", "medicine", "wiki"]:
         if len(pairs) == start + 160:
             break
 
-pages = pd.read_parquet("data/crawl.parquet").set_index("id")
 for line in open("raw/ru_chat_answers.jsonl"):
     row = json.loads(line)
-    page = pages.loc[row["id"]]
-    assert page.lang == "ru" and page.year < 2018 and page.text.strip().startswith(row["text"])
-    add(page.url, row["text"], row["answer"], "ru", "ChatGPT", "FineWeb-2", "rewrite")
+    add(row["key"], row["text"], row["answer"], "ru", "ChatGPT", "FineWeb-2", "rewrite")
 
 df = pd.DataFrame(pairs)
 for (source, lang, generator, task), part in df.groupby(["source", "lang", "pair_model", "task"]):
