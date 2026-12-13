@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.DS_Store
+*.part
+data/public.jsonl
+data/public.parquet
+raw/*
+!raw/*_answers.jsonl
+results/public_predictions.csv
+results/run_check.json
